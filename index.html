@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Рождественский концерт ✨ приглашение</title>
+<meta name="description" content="Онлайн-приглашение на Рождественский концерт. Отметьте, сколько человек придёт.">
+<meta property="og:title" content="Рождественский концерт ✨">
+<meta property="og:description" content="Онлайн-приглашение: отметьте, сколько человек придёт.">
+<meta property="og:image" content="fon-zimovyi.jpg">
+<meta name="theme-color" content="#7f9fc4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ====== НАЛАШТУВАННЯ (адреса Google Apps Script) ====== */
+  :root{
+    --ink:#0E2A4D; --deep:#1E4A80; --accent:#3E6EA6; --silver:#9EABBB; --light:#F5F9FD;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{min-height:100%}
+  body{
+    font-family:"Raleway",system-ui,sans-serif;color:var(--ink);
+    background:#7f9fc4 url("fon-zimovyi.jpg") center/cover no-repeat fixed;
+    min-height:100vh;min-height:100dvh;
+    display:flex;align-items:center;justify-content:center;
+    padding:28px 18px calc(28px + env(safe-area-inset-bottom));
+    overflow-x:hidden;
+  }
+  /* iOS не підтримує fixed-фон: робимо окремий шар */
+  body::before{content:"";position:fixed;inset:0;z-index:-1;
+    background:#7f9fc4 url("fon-zimovyi.jpg") center/cover no-repeat}
+
+  .card{
+    position:relative;width:100%;max-width:420px;
+    padding:38px 26px 30px;text-align:center;border-radius:30px;
+    background:linear-gradient(160deg,rgba(245,249,253,.80),rgba(232,241,250,.66));
+    -webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);
+    box-shadow:0 0 0 1px rgba(255,255,255,.55) inset,
+               0 0 40px 18px rgba(245,249,253,.35),
+               0 22px 60px rgba(14,42,77,.22);
+    animation:appear .9s ease both;
+  }
+  /* м'яко розмиті краї */
+  .card::before{content:"";position:absolute;inset:-14px;border-radius:44px;z-index:-1;
+    background:rgba(245,249,253,.28);filter:blur(16px)}
+  @keyframes appear{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+  .flake-top{font-size:22px;color:var(--accent);letter-spacing:10px;opacity:.85}
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(34px,10vw,44px);line-height:1.05;color:var(--deep);margin:8px 0 14px;
+  }
+  .line{height:1px;width:64%;margin:0 auto 18px;
+    background:linear-gradient(90deg,transparent,var(--silver),transparent)}
+  .line.small{width:40%;margin:22px auto 18px}
+  p.text{font-size:15.5px;line-height:1.6;color:var(--ink)}
+  .hint{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:30px;
+    font-size:13px;letter-spacing:.04em;color:var(--deep);
+    border:1px solid rgba(158,171,187,.7);background:rgba(255,255,255,.45)}
+
+  .counter{margin:18px 0 0}
+  .counter .label{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+    font-size:23px;color:var(--deep)}
+  .counter .sub{font-size:12.5px;color:var(--accent);margin-top:2px}
+  .stepper{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:10px}
+  .stepper button{
+    width:58px;height:58px;border-radius:50%;cursor:pointer;
+    font:500 30px/1 "Raleway",sans-serif;color:var(--deep);
+    background:rgba(255,255,255,.7);border:1px solid var(--silver);
+    box-shadow:0 4px 14px rgba(30,74,128,.14);
+    transition:transform .12s, background .2s, opacity .2s;
+    display:flex;align-items:center;justify-content:center;user-select:none;
+  }
+  .stepper button:active{transform:scale(.9);background:#fff}
+  .stepper button:disabled{opacity:.35;cursor:default;transform:none}
+  .num{min-width:64px;font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+    font-size:46px;color:var(--ink);transition:transform .18s}
+  .num.bump{transform:scale(1.18)}
+
+  .go{
+    position:relative;overflow:hidden;margin-top:28px;width:100%;
+    padding:19px 20px;border:0;border-radius:60px;cursor:pointer;
+    font:600 18px "Raleway",sans-serif;letter-spacing:.06em;color:var(--light);
+    background:linear-gradient(135deg,var(--accent),var(--deep));
+    box-shadow:0 10px 26px rgba(30,74,128,.35),0 0 0 1px rgba(255,255,255,.35) inset;
+    transition:transform .15s, box-shadow .2s, opacity .2s;
+    animation:breathe 2.8s ease-in-out infinite;
+  }
+  .go::after{ /* блиск, що пробігає по кнопці */
+    content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+    transform:skewX(-20deg);animation:shine 3.4s ease-in-out infinite;
+  }
+  @keyframes breathe{50%{box-shadow:0 12px 34px rgba(62,110,166,.5),0 0 0 1px rgba(255,255,255,.35) inset}}
+  @keyframes shine{0%,60%{left:-60%}100%{left:130%}}
+  .go:active{transform:scale(.96)}
+  .go:disabled{cursor:default;animation:none;opacity:.85}
+  .go.sending{animation:none}
+  .go .dots span{animation:dot 1.2s infinite;opacity:.2}
+  .go .dots span:nth-child(2){animation-delay:.2s}.go .dots span:nth-child(3){animation-delay:.4s}
+  @keyframes dot{40%{opacity:1}}
+  .error{margin-top:12px;font-size:13.5px;color:#7a2e3a;min-height:1em}
+
+  /* екран "Спасибо" */
+  .thanks{display:none}
+  .card.done .form{display:none}
+  .card.done .thanks{display:block;animation:appear .8s ease both}
+  .thanks .big{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;
+    font-size:clamp(36px,11vw,48px);color:var(--deep);line-height:1.1;margin:10px 0 16px}
+  .thanks .summary{font-size:14.5px;color:var(--accent);margin-top:6px}
+  .again{margin-top:26px;background:none;border:0;font:500 13px "Raleway",sans-serif;
+    color:var(--accent);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.8}
+
+  /* сніжинки та блискітки */
+  .fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .fx i{position:absolute;top:-40px;font-style:normal;color:#fff;
+    text-shadow:0 0 8px rgba(255,255,255,.9),0 0 2px #9EABBB;
+    animation:fall linear forwards}
+  .fx i.spark{width:6px;height:6px;border-radius:50%;background:#fff;
+    box-shadow:0 0 10px 3px rgba(255,255,255,.9)}
+  @keyframes fall{
+    0%{transform:translate(0,0) rotate(0);opacity:0}
+    10%{opacity:1}
+    100%{transform:translate(var(--dx),110vh) rotate(var(--rot));opacity:.2}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .go,.go::after{animation:none}.fx{display:none}
+  }
+</style>
+</head>
+<body>
+
+<main class="card" id="card">
+  <section class="form">
+    <div class="flake-top" aria-hidden="true">✧ ❄ ✧</div>
+    <h1>Рождественский концерт</h1>
+    <div class="line"></div>
+    <p class="text">Здравствуйте! Это онлайн-приглашение на наш Рождественский концерт. Пожалуйста, отметьте, сколько человек придёт, чтобы мы подготовили зал и сюрпризы на всех.</p>
+    <span class="hint">Одна отметка на семью</span>
+
+    <div class="line small"></div>
+
+    <div class="counter">
+      <div class="label">Сколько выступает</div>
+      <div class="stepper">
+        <button type="button" id="pMinus" aria-label="Меньше выступающих">−</button>
+        <div class="num" id="pNum" aria-live="polite">0</div>
+        <button type="button" id="pPlus" aria-label="Больше выступающих">+</button>
+      </div>
+    </div>
+
+    <div class="counter">
+      <div class="label">Сколько гостей придёт</div>
+      <div class="sub">зрители, не считая выступающих</div>
+      <div class="stepper">
+        <button type="button" id="tMinus" aria-label="Меньше гостей">−</button>
+        <div class="num" id="tNum" aria-live="polite">1</div>
+        <button type="button" id="tPlus" aria-label="Больше гостей">+</button>
+      </div>
+    </div>
+
+    <button type="button" class="go" id="go">Я приду ✨</button>
+    <div class="error" id="error" role="alert"></div>
+  </section>
+
+  <section class="thanks" aria-live="polite">
+    <div class="flake-top" aria-hidden="true">✧ ❄ ✧</div>
+    <div class="big">Спасибо!</div>
+    <div class="line"></div>
+    <p class="text">С нетерпением ждём вас 🤍</p>
+    <p class="summary" id="summary"></p>
+    <button type="button" class="again" id="again">Отметить ещё одну семью</button>
+  </section>
+</main>
+
+<div class="fx" id="fx" aria-hidden="true"></div>
+
+<script>
+  // ↓↓↓ Сюди вставляється адреса веб-застосунку Google Apps Script ↓↓↓
+  const SCRIPT_URL = "PASTE_SCRIPT_URL_HERE";
+
+  const LIMIT_PERFORMERS = 15, LIMIT_GUESTS = 20;
+  let performers = 0, guests = 1, busy = false;
+  const $ = id => document.getElementById(id);
+
+  function render(){
+    $("pNum").textContent = performers;
+    $("tNum").textContent = guests;
+    $("pMinus").disabled = performers <= 0;
+    $("pPlus").disabled  = performers >= LIMIT_PERFORMERS;
+    $("tMinus").disabled = guests <= (performers > 0 ? 0 : 1); // хоча б 1 людина загалом
+    $("tPlus").disabled  = guests >= LIMIT_GUESTS;
+  }
+  function bump(id){ const el=$(id); el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); setTimeout(()=>el.classList.remove("bump"),180); }
+
+  $("pPlus").onclick  = () => { performers++; bump("pNum"); render(); };
+  $("pMinus").onclick = () => { performers--; if (performers === 0 && guests === 0) { guests = 1; bump("tNum"); } bump("pNum"); render(); };
+  $("tPlus").onclick  = () => { guests++; bump("tNum"); render(); };
+  $("tMinus").onclick = () => { guests--; bump("tNum"); render(); };
+
+  function word(n){ // гость / гостя / гостей
+    const a=n%10,b=n%100;
+    if(a===1&&b!==11) return "гость";
+    if(a>=2&&a<=4&&(b<12||b>14)) return "гостя";
+    return "гостей";
+  }
+
+  function showThanks(p,g){
+    const parts=[];
+    if (p) parts.push("выступает: " + p);
+    if (g) parts.push(g + " " + word(g));
+    $("summary").textContent = "Мы отметили: " + parts.join(", ");
+    $("card").classList.add("done");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function celebrate(){
+    const fx=$("fx"), signs=["❄","❅","❆","✦","✧"];
+    for(let i=0;i<70;i++){
+      const s=document.createElement("i");
+      if(i%3===0){ s.className="spark"; }
+      else { s.textContent=signs[i%signs.length]; s.style.fontSize=(12+Math.random()*22)+"px"; }
+      s.style.left=Math.random()*100+"vw";
+      s.style.setProperty("--dx",(Math.random()*80-40)+"px");
+      s.style.setProperty("--rot",(Math.random()*540-270)+"deg");
+      s.style.animationDuration=(2.8+Math.random()*3)+"s";
+      s.style.animationDelay=(Math.random()*1.4)+"s";
+      fx.appendChild(s);
+    }
+    setTimeout(()=>{ fx.innerHTML=""; }, 8000);
+  }
+
+  $("go").onclick = async () => {
+    if (busy) return;               // захист від подвійного натискання
+    busy = true;
+    const btn=$("go"); btn.disabled=true; btn.classList.add("sending");
+    btn.innerHTML='Отправляем<span class="dots"><span>.</span><span>.</span><span>.</span></span>';
+    $("error").textContent="";
+    try{
+      if (SCRIPT_URL.startsWith("PASTE")) throw new Error("no url");
+      await fetch(SCRIPT_URL, {
+        method:"POST", mode:"no-cors",
+        body:new URLSearchParams({performers:String(performers), guests:String(guests)})
+      });
+      localStorage.setItem("rk_sent2", JSON.stringify({p:performers,g:guests}));
+      celebrate();
+      showThanks(performers,guests);
+    }catch(e){
+      $("error").textContent="Не получилось отправить. Проверьте интернет и нажмите ещё раз.";
+      btn.disabled=false; btn.classList.remove("sending"); btn.textContent="Я приду ✨";
+      busy=false;
+    }
+  };
+
+  $("again").onclick = () => {
+    if (!confirm("Ваша отметка уже сохранена. Отметить ещё одну, другую семью?")) return;
+    localStorage.removeItem("rk_sent2");
+    performers=0; guests=1; busy=false;
+    const btn=$("go"); btn.disabled=false; btn.classList.remove("sending"); btn.textContent="Я приду ✨";
+    $("card").classList.remove("done"); render();
+  };
+
+  // якщо ця людина вже відмічалась із цього телефону — одразу показуємо «Спасибо»
+  try{ const saved=JSON.parse(localStorage.getItem("rk_sent2")); if(saved) showThanks(saved.p,saved.g); }catch(e){}
+  render();
+</script>
+</body>
+</html>

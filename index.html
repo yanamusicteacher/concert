@@ -178,7 +178,7 @@
 
 <script>
   // ↓↓↓ Сюди вставляється адреса веб-застосунку Google Apps Script ↓↓↓
-  const SCRIPT_URL = "PASTE_SCRIPT_URL_HERE";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynotLzStKA5rGJAEuuMLweMt2GO9N5MO-3TXUMZnXPgV6nXYvSJYjRdatxvbKykRN29Q/exec";
 
   const LIMIT_PERFORMERS = 15, LIMIT_GUESTS = 20;
   let performers = 0, guests = 1, busy = false;
@@ -238,7 +238,7 @@
     btn.innerHTML='Отправляем<span class="dots"><span>.</span><span>.</span><span>.</span></span>';
     $("error").textContent="";
     try{
-      if (SCRIPT_URL.startsWith("PASTE")) throw new Error("no url");
+      
       await fetch(SCRIPT_URL, {
         method:"POST", mode:"no-cors",
         body:new URLSearchParams({performers:String(performers), guests:String(guests)})
